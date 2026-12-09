@@ -31,14 +31,14 @@ Ubuntu 24.04 or 26.04, GNOME, 64-bit, about 4 GB of RAM. Rust >= 1.77 and Node >
 ```bash
 git clone https://github.com/Mohamed2007Sarhan/ayo.git
 cd ayo
-./scripts/setup-ubuntu.sh        # system libraries; asks before sudo
+bash scripts/setup-ubuntu.sh        # system libraries; asks before sudo
 npm ci
-./scripts/check.sh               # 281 automated tests, no display or network needed
+bash scripts/check.sh               # 281 automated tests, no display or network needed
 export NVIDIA_API_KEY=YOUR_KEY   # or save it in Settings -> AI
 npm run tauri dev                # run the desktop app
 ```
 
-Build installable packages with `npm run tauri build`; the `.deb` and `.AppImage` land in `src-tauri/target/release/bundle/`. Then `./install.sh`, or `./install.sh --appimage FILE`, `--deb FILE`, `--autostart`. `./uninstall.sh` keeps your data, `./uninstall.sh --purge` removes it too.
+Build installable packages with `npm run tauri build`; the `.deb` and `.AppImage` land in `src-tauri/target/release/bundle/`. Then `bash install.sh`, or `bash install.sh --appimage FILE`, `--deb FILE`, `--autostart`. `bash uninstall.sh` keeps your data, `--purge` removes it too.
 
 ### The API key
 
@@ -52,7 +52,7 @@ cargo run -p ayo-core --example nvidia_smoke    # auth, streaming, images, tool 
 
 ## Test it yourself
 
-`./scripts/check.sh` runs the four checks that need no display and no network: `cargo test -p ayo-core --locked`, `tsc --noEmit`, `vitest run`, and a production `vite build`. That is 281 tests: 258 in the Rust core, 23 in the UI.
+`bash scripts/check.sh` runs the four checks that need no display and no network: `cargo test -p ayo-core --locked`, `tsc --noEmit`, `vitest run`, and a production `vite build`. That is 281 tests: 258 in the Rust core, 23 in the UI.
 
 What it does not cover: anything that needs a display, audio, GTK and WebKit, a real NVIDIA key or a real Google account. [TEST_REPORT.md](TEST_REPORT.md) lists those separately instead of folding them into the total.
 
