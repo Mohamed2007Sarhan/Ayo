@@ -5,15 +5,15 @@ Ubuntu 26.04 GNOME (Wayland or X11); Ubuntu 24.04 also targeted. 64-bit, ~4 GB R
 
 ## 1. Build from source
 ```bash
-./scripts/setup-ubuntu.sh        # libwebkit2gtk-4.1-dev, GTK3, appindicator, ... (asks before sudo); needs Rust >= 1.77, Node >= 20
+bash scripts/setup-ubuntu.sh        # libwebkit2gtk-4.1-dev, GTK3, appindicator, ... (asks before sudo); needs Rust >= 1.77, Node >= 20
 npm ci
-./scripts/check.sh               # 281 automated tests, no display needed
+bash scripts/check.sh               # 281 automated tests, no display needed
 npm run tauri build              # .deb + .AppImage in src-tauri/target/release/bundle/   (UNVERIFIED: first real build is on your machine)
 ```
 ## 2. Install
 ```bash
-./install.sh                     # picks a built package; --appimage FILE | --deb FILE | --autostart
-./uninstall.sh                   # keeps your data;  ./uninstall.sh --purge  deletes it too
+bash install.sh                     # picks a built package; --appimage FILE | --deb FILE | --autostart
+bash uninstall.sh                   # keeps your data;  bash uninstall.sh --purge  deletes it too
 ```
 AppImage needs FUSE: `sudo apt install libfuse2t64` (24.04+). Data lives in `~/.local/share/ayo` (mode 700).
 
