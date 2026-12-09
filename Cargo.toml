@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["crates/ayo-core"]
+# src-tauri is intentionally NOT a workspace member: it needs GTK/WebKit system
+# libraries and a newer Rust than the headless core. See docs/ARCHITECTURE.md.
+exclude = ["src-tauri"]
