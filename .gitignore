@@ -1,0 +1,18 @@
+# Node
+node_modules/
+dist/
+npm-debug.log*
+
+# Rust
+target/
+src-tauri/target/
+
+# Local secrets and environment
+.env
+.env.local
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
