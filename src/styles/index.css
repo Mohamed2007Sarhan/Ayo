@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --accent: 34 211 238; --font-size: 14px; }
+html, body, #root { height: 100%; }
+:lang(ar) body { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Cantarell", "Ubuntu", system-ui, sans-serif; line-height: 1.7; }
+.ltr-iso { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+body { @apply bg-ink-950 text-slate-200 font-sans antialiased; font-size: var(--font-size); }
+::selection { background: rgb(var(--accent) / 0.35); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-ink-500 rounded-full; border: 2px solid transparent; background-clip: content-box; }
+
+@layer components {
+  .card { @apply bg-ink-800/80 border border-ink-600/70 rounded-xl shadow-soft; }
+  .btn { @apply whitespace-nowrap inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60; }
+  .btn-primary { @apply btn bg-accent text-ink-950 hover:bg-accent/85; }
+  .btn-ghost { @apply btn bg-ink-700 text-slate-200 hover:bg-ink-600; }
+  .btn-danger { @apply btn bg-red-500/90 text-white hover:bg-red-500; }
+  .input { @apply w-full bg-ink-900 border border-ink-600 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-accent/70 focus:ring-1 focus:ring-accent/40; }
+  .label { @apply block text-xs font-medium text-slate-400 mb-1; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs border; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
