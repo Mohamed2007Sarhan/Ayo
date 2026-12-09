@@ -4,10 +4,10 @@ Everything below could **not** be tested in the development sandbox (no display,
 NVIDIA). Please run these and send back any failure with the full terminal output.
 
 ## 0. Prerequisites
-`./scripts/setup-ubuntu.sh`, Rust >= 1.77 (`rustup update stable`), Node >= 20, then `npm ci`.
+`bash scripts/setup-ubuntu.sh`, Rust >= 1.77 (`rustup update stable`), Node >= 20, then `npm ci`.
 
 ## 1. Automated checks (should be green)
-`./scripts/check.sh` -> expect 258 Rust tests + 23 frontend tests passing.
+`bash scripts/check.sh` -> expect 258 Rust tests + 23 frontend tests passing.
 
 ## 2. Live NVIDIA API (highest priority)
 ```bash
@@ -57,4 +57,4 @@ feature names (`sync-secret-service`, `crypto-rust`) and `delete_credential`, th
 | Context → automation (X11 + ydotool): start a session for one app, press Emergency stop mid-action | Input stops immediately; new sessions refused until re-enabled |
 | Integrations: SearXNG URL + a question | Cited answer; sources listed |
 | Integrations: Gmail connect (see docs/INTEGRATIONS.md) | Browser consent, then "connected"; Disconnect revokes |
-| `./install.sh --appimage ...` / `--deb ...` | Launcher appears in Activities; `./uninstall.sh` keeps data |
+| `bash install.sh --appimage ...` / `--deb ...` | Launcher appears in Activities; `bash uninstall.sh` keeps data |
